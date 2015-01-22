@@ -4,17 +4,18 @@ Fletch has built-in support for coroutines. Coroutines are function-like objects
 at its current position in the code and the execution stack is preserved until it is later *resumed*. 
 Once a coroutine runs to completion and returns its final value, it is considered *done* and can no longer be resumed. Here's a simple example illustrating the use of coroutines:
 
-    var co = new Coroutine((x) {
-      Expect.equals(1, x);
-      Expect.equals(3, Coroutine.yield(2));
-      return 4;
-    });
-    Expect.isTrue(co.isSuspended);
-    Expect.equals(2, co(1));
-    Expect.isTrue(co.isSuspended);
-    Expect.equals(4, co(3));
-    Expect.isTrue(co.isDone);
-
+```dart
+var co = new Coroutine((x) {
+  Expect.equals(1, x);
+  Expect.equals(3, Coroutine.yield(2));
+  return 4;
+});
+Expect.isTrue(co.isSuspended);
+Expect.equals(2, co(1));
+Expect.isTrue(co.isSuspended);
+Expect.equals(4, co(3));
+Expect.isTrue(co.isDone);
+```
 
 # Threads
 
@@ -26,19 +27,20 @@ rather than implicitly as it is done with traditional asynchronous coding.
 
 Here's an example of two threads communicating through a shared *channel*. The call to `channel.receive` is blocking so the consumer thread cannot continue to run until the producer has produced a value for it.
 
-    main() {
-      var channel = new Channel();
-      Thread.fork(() => producer(channel));
-      for (int i = 0; i < 10; i++) {
-        print(channel.receive());
-      } 
-    }
+```dart
+main() {
+  var channel = new Channel();
+  Thread.fork(() => producer(channel));
+  for (int i = 0; i < 10; i++) {
+    print(channel.receive());
+  } 
+}
 
-    producer(Channel channel) {
-      for (int i = 0; i < 10; i++) {
-        channel.send(i);
-      }
-    }
-    
+producer(Channel channel) {
+  for (int i = 0; i < 10; i++) {
+    channel.send(i);
+  }
+}
+```    
 
    
