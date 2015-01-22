@@ -8,17 +8,18 @@ number of native threads that match the number of cores in the system.
 
 Here's a simple example that illustrate how to spawn processes in Fletch:
 
-    main() {
-      for (int i = 0; i < 50000; i++) {
-        Process.spawn(fib, 12);
-      }
-    }
+```dart
+main() {
+  for (int i = 0; i < 50000; i++) {
+    Process.spawn(fib, 12);
+  }
+}
 
-    int fib(n) {
-      if (n <= 1) return 1;
-      return fib(n - 1) + fib(n - 2);
-    }
-
+int fib(n) {
+  if (n <= 1) return 1;
+  return fib(n - 1) + fib(n - 2);
+}
+```
 
 # Isolates
 
