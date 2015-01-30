@@ -1,5 +1,7 @@
 # Practicalities
 
+
+
 Once you're done [[Building]] the Fletch binaries, you can run your Fletch code in two ways: (1) from
 source and (2) from snapshot. In the following examples, we assume that your running on a 32-bit Linux system. You'll have to adjust the path to the `fletch` binary on other platforms.
 
