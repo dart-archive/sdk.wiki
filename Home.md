@@ -10,7 +10,7 @@ source and (2) from snapshot. In the following examples, we assume that your run
 This is the easiest way of running Dart code on top of Fletch. You simply pass the `.dart` file to
 run to the `fletch` binary that matches your platform:
 
-    $ build/linux_release_x86/fletch hello.dart
+    $ out/ReleaseIA32Clang/fletch hello.dart
     Hello, World!
 
 ## Running from snapshot
@@ -18,8 +18,8 @@ run to the `fletch` binary that matches your platform:
 Running from a snapshot is also simple. You just instruct `fletch` to output a snapshot and then
 you run it separately:
 
-    $ build/linux_release_x86/fletch hello.dart --out=hello.snapshot
-    $ build/linux_release_x86/fletch hello.snapshot
+    $ out/ReleaseIA32Clang/fletch hello.dart --out=hello.snapshot
+    $ out/ReleaseIA32Clang/fletch hello.snapshot
     Hello, World!
 
 
