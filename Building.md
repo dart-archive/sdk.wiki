@@ -1,26 +1,53 @@
 # Building Fletch (Mac and Linux only)
 
-Fletch uses the Chromium `gclient` tool for managing dependencies (install
-[depot_tools](http://www.chromium.org/developers/how-tos/install-depot-tools) to get `gclient`)
-and the [scons](http://www.scons.org/) build system for building. It only works on Mac and
-Linux at the moment.
+## Prerequisites
 
-To setup a Fletch repository, you use the `gclient` tool. The operation assumes that you have
-[GitHub ssh keys](https://help.github.com/articles/generating-ssh-keys/) set up on your system.
+* Install [depot_tools](http://www.chromium.org/developers/how-tos/install-depot-tools) (to get `gclient`, `git cl`, and `ninja`).
 
-    $ mkdir fletch-repo
-    $ cd fletch-repo
-    $ gclient config git@github.com:dart-lang/fletch.git
-    $ gclient sync
-    $ cd fletch
+* Set up [GitHub ssh keys](https://help.github.com/articles/generating-ssh-keys/) on your system (if you plan to contribute).
 
-If you plan on contributing to Fletch, we encourage you to fork the repository on GitHub in which case you need to modify the repository URL passed to `gclient config` to point to your own fork rather than the official `git@github.com:dart-lang/fletch.git` repository.
+## Getting the Sources
 
-One you've gotten the source code pulled down, you can build Fletch by running `scons` on the command line (use the `-j <n>` option to execute some of the build steps in parallel):
+    mkdir fletch-repo
+    cd fletch-repo
 
-    $ scons
+One of three possible options:
 
-After successfully building Fletch, you can run all the tests in the repository through the `tools/test.py` script:
+1. You're a committer on the dart-lang project, run:
 
-    $ tools/test.py
+ `gclient config git@github.com:dart-lang/fletch.git`
 
+2. You're planning to contribute to Fletch. In that case use, fork it on GitHub and run:
+
+ `gclient config <URL>`
+
+ where `<URL>` is the SSH clone URL from GitHub.
+
+3. You just want to checkout Fletch and build it:
+
+  `gclient config https://github.com/dart-lang/fletch.git`
+
+Then use `gclient` to create a local clone:
+
+    gclient sync
+    cd fletch
+
+## Building Fletch
+
+After getting the sources, build Fletch by running:
+
+    make
+
+## Testing Fletch
+
+After building Fletch, you can test Fletch by running:
+
+    tools/test.py
+
+## Contributions
+
+If you plan on contributing to Fletch, we encourage you to fork the repository on GitHub.
+
+## Details
+
+Fletch uses the Chromium `gclient` tool for managing dependencies and the [ninja](http://martine.github.io/ninja/) build system for building. It only works on Mac and Linux at the moment.
