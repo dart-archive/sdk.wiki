@@ -65,10 +65,12 @@ static dispatch_queue_t queue;
 +(void)loadAndRunDartSnapshot {
   // Get the path for the snapshot in the main application bundle.
   NSBundle* mainBundle = [NSBundle mainBundle];
-  NSString* snapshot = [mainBundle pathForResource: @"echo" ofType: @"snapshot"];
+  NSString* snapshot =
+      [mainBundle pathForResource: @"echo" ofType: @"snapshot"];
   // Read the snapshot and pass it to fletch.
   NSData* data = [[NSData alloc] initWithContentsOfFile:snapshot];
-  unsigned char* bytes = reinterpret_cast<unsigned char*>(const_cast<void*>(data.bytes));
+  unsigned char* bytes =
+      reinterpret_cast<unsigned char*>(const_cast<void*>(data.bytes));
   FletchRunSnapshot(bytes, data.length);
   NSLog(@"Fletch execution terminated\n");
 }
@@ -79,7 +81,8 @@ static dispatch_queue_t queue;
   FletchSetup();
   ServiceApiSetup();
   // Create dispatch queue to run the Fletch VM on a separate thread.
-  queue = dispatch_queue_create("com.google.fletch.dartQueue", DISPATCH_QUEUE_SERIAL);
+  queue = dispatch_queue_create("com.google.fletch.dartQueue",
+                                DISPATCH_QUEUE_SERIAL);
   // Post task to load and run echo service on a different thread.
   dispatch_async(queue, ^() {
     [ViewController loadAndRunDartSnapshot];
