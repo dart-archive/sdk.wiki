@@ -34,7 +34,7 @@ Implement your Dart service by subclassing the abstract class generated from you
 
 Create an iOS application in Xcode.
 
-Copy `include/fletch_api.h` and `include/fletch_service_api.h` to an include directory in your project, say `Fletch/include`. Add `Fletch` to the include search path in Xcode: In the left-side pane, click on your project (the first entry), go to `Build Settings`, scroll down to find `Search Paths`, double-click the value of `Header Search Path`, click the + button and add the value `$(PROJECT_DIR)/Fletch`.
+Copy `include/fletch_api.h` and `include/service_api.h` to an include directory in your project, say `Fletch/include`. Add `Fletch` to the include search path in Xcode: In the left-side pane, click on your project (the first entry), go to `Build Settings`, scroll down to find `Search Paths`, double-click the value of `Header Search Path`, click the + button and add the value `$(PROJECT_DIR)/Fletch`.
 
 Now select a given target, find `Build Phases` > `Link Binary With Libraries` and add the static fletch library `libfletch.a` to that.
 
