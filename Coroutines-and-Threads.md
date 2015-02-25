@@ -43,4 +43,7 @@ producer(Channel channel) {
 }
 ```    
 
-   
+# References
+
+[Why Events Are A Bad Idea (for high-concurrency servers)]
+(https://www.usenix.org/legacy/events/hotos03/tech/full_papers/vonbehren/vonbehren_html/index.html)
