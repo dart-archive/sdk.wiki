@@ -87,7 +87,8 @@ public class <SERVICE> extends Application {
 
   private void startDartServiceThread() {
     // Load snapshot and start dart code on a separate thread.
-    InputStream snapshotStream = getResources().openRawResource(R.raw.<SERVICE>_snapshot);
+    InputStream snapshotStream =
+        getResources().openRawResource(R.raw.<SERVICE>_snapshot);
     try {
       int available = snapshotStream.available();
       byte[] snapshot = new byte[available];
