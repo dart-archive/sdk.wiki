@@ -40,5 +40,5 @@ Finally, on the laptop, run the compiler:
 
 # Other topics
 
-- [[Coroutines and Threads]]
+- [[Coroutines and Fibers]]
 - [[Processes and Isolates]]
