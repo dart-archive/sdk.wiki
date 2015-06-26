@@ -17,20 +17,20 @@ Expect.equals(4, co(3));
 Expect.isTrue(co.isDone);
 ```
 
-# Threads
+# Fibers
 
 Fletch encourages a *synchronous* way of programming and allows processes to block when they are
 waiting for events to happen. To avoid always blocking an entire process, Fletch supports running
-multiple cooperatively scheduled threads within a process and have them block independently of each
-other. This means that multiple separate control flows can be modeled explicitly as separate threads
+multiple cooperatively scheduled fibers within a process and have them block independently of each
+other. This means that multiple separate control flows can be modeled explicitly as separate fibers
 rather than implicitly as it is done with traditional asynchronous coding.
 
-Here's an example of two threads communicating through a shared *channel*. The call to `channel.receive` is blocking so the consumer thread cannot continue to run until the producer has produced a value for it.
+Here's an example of two fibers communicating through a shared *channel*. The call to `channel.receive` is blocking so the consumer fiber cannot continue to run until the producer has produced a value for it.
 
 ```dart
 main() {
   var channel = new Channel();
-  Thread.fork(() => producer(channel));
+  Fiber.fork(() => producer(channel));
   for (int i = 0; i < 10; i++) {
     print(channel.receive());
   } 
