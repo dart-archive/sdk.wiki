@@ -36,7 +36,24 @@ Then use `gclient` to create a local clone:
 
 After getting the sources, build Fletch by running:
 
-    make
+    ninja -C out/DebugIA32Clang
+
+### Cross-compiling for ARM
+
+After getting the sources, build Fletch by running:
+
+    ninja -C out/DebugXARM
+
+For Ubuntu 14.04.1 LTS (Trusty Tahr), you need to install the following
+packages to be able to cross-compile:
+
+* `linux-libc-dev:i386` <sup>[1](#why_i386)</sup>
+* `gcc-4.8-arm-linux-gnueabihf`
+* `g++-4.8-arm-linux-gnueabihf`
+
+Install them by running:
+
+    sudo apt-get install linux-libc-dev:i386 gcc-4.8-arm-linux-gnueabihf g++-4.8-arm-linux-gnueabihf
 
 ## Testing Fletch
 
@@ -51,3 +68,10 @@ If you plan on contributing to Fletch, we encourage you to fork the repository o
 ## Details
 
 Fletch uses the Chromium `gclient` tool for managing dependencies and the [ninja](http://martine.github.io/ninja/) build system for building. It only works on Mac and Linux at the moment.
+
+# Footnotes
+
+<a name="why_i386">1</a>: When installing gcc-4.8-arm-linux-gnueabihf and
+g++-4.8-arm-linux-gnueabihf on Ubuntu, apt-get will uninstall gcc-multilib and
+g++-multilib. Unfortunately, this breaks cross-compiling IA32 on X64, so one
+needs to install the header files for IA32 (i386).
