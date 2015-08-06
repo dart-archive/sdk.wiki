@@ -92,8 +92,6 @@ Here's an example of a complete session:
 First we need a session
 
 <pre><code>$ <strong>./out/DebugIA32Clang/fletch create session my_session</strong>
-Starting './out/DebugIA32Clang/dart' '-c' '-p' './package/' 'package:fletchc/src/driver/driver_main.dart' './.fletch'
-/var/folders/00/0q250000h01000cxqpysvccm002w8m/T/fletch_driverYEpf99/socket
 Created session 'my_session'.
 </code></pre>
 
@@ -129,20 +127,28 @@ Ended session 'my_session'.
 
 ## Debugging the persistent process
 
-When running the `fletch` command for the first time (or after the persistent
-process has shut down), it will print the command used to start the persistent
-process. Copy that command and shut down the persistent process again. The
-easiest way to do so is to run `fletch shutdown` once or twice:
+To debug the persistent process, we need to start it manually. Normally it's
+started automatically by the `fletch` command. The easiest way to find the
+proper list of command-line arguments is by looking at the running process. We
+have built a tool to make this easier:
 
-<pre><code>$ <strong>./out/DebugIA32Clang/fletch shutdown</strong>
-$ <strong>./out/DebugIA32Clang/fletch shutdown</strong>
-Starting <em>'./out/DebugIA32Clang/dart' '-c' '-p' './package/' 'package:fletchc/src/driver/driver_main.dart' './.fletch'</em>
-/var/folders/00/0q250000h01000cxqpysvccm002w8m/T/fletch_driver4SHO29/socket
+<pre><code>$ <strong>./out/DebugIA32Clang/fletch</strong>
+   debug [command]
+             Perform a debug command, or if none are specified start an
+             interactive debug session
+
+   help      Display this information.
+             Use 'fletch help all' for a list of all actions
+
+   show      List things or show information about a thing
+$ <strong>./tools/persistent_process_info.sh -k</strong>
+Persistent Fletch process 32541:
+<em>./out/DebugIA32Clang/dart -c -p ./package/ package:fletchc/src/driver/driver_main.dart ./.fletch</em>
 </code></pre>
 
 Now start the persistent process in a separate terminal window:
 
-<pre><code>$ <strong><em>'./out/DebugIA32Clang/dart' '-c' '-p' './package/' 'package:fletchc/src/driver/driver_main.dart' './.fletch'</em></strong>
+<pre><code>$ <strong><em>./out/DebugIA32Clang/dart -c -p ./package/ package:fletchc/src/driver/driver_main.dart ./.fletch</em></strong>
 /var/folders/00/0q250000h01000cxqpysvccm002w8m/T/fletch_drivers9Sxjh/socket
 </code></pre>
 
