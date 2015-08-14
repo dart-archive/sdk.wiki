@@ -12,7 +12,7 @@ script performs the steps described below.
 ## Compile your service
 
 To compile your service you need a working Dart installation and a
-checkout of the fletch repository.  Generate the Dart, Java and JNI
+checkout of the fletch repository. Generate the Dart, Java and JNI
 sources for your service using the service compiler:
 
 ```
@@ -55,7 +55,7 @@ Copy over the Fletch Java files:
 ## Build your service snapshot
 
 Implement your Dart service by subclassing the abstract class
-generated from your idl description. Say you call you implementation
+generated from your idl description. Say you call your implementation
 file `<SERVICE>.dart`. Compile your Dart service implementation to a
 snapshot:
 

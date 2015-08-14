@@ -24,7 +24,7 @@ This will generate a dart and a cc directory.
 
 ## Implement Dart service and compile to snapshot
 
-Implement your Dart service by subclassing the abstract class generated from your idl description. Say you call you implementation file echo.dart. Compile your Dart service implementation to a snapshot:
+Implement your Dart service by subclassing the abstract class generated from your idl description. Say you call your implementation file echo.dart. Compile your Dart service implementation to a snapshot:
 
 ```
 [fletch-repo/fletch]$ ./out/ReleaseIA32/fletch echo.dart --out=echo.snapshot
