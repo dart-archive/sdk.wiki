@@ -48,13 +48,13 @@ Because of this, it is not allowed to have a cyclic definition of structs or to
 nest unions(either directly or indirectly via a structure). Cyclic definitions
 and union nesting can be achieved by using a pointer to a structure.
 
-The primitive types supported by the Service IDL are: `void,` `bool,` `uint8,`
-`uint16,` `uint32,` `uint64,` `int8,` `int16,` `int32,` and `int64`. It is
-important to note that fields can have the type `void,` where the use case for
-this is to implement a empty value for a union. The string type is declared
-by the `String` keyword, and the list type is declared by `List<T>`, where T is
-the type of the elements of the list and can be either a primitive type, a
-string, or a structure. Only homogeneous lists are allowed.
+The primitive types supported by the Service IDL are: `void`, `bool`, `uint8`,
+`uint16`, `int8`, `int16`, `int32`, and `int64`. It is important to note that
+fields can have the type `void`, where the use case for this is to implement a
+empty value for a union. The string type is declared by the `String` keyword,
+and the list type is declared by `List<T>`, where T is the type of the elements
+of the list and can be either a primitive type, a string, or a structure. Only
+homogeneous lists are allowed.
 
 Finally, identifiers can contain alpha-numerical symbols or an underscore, and
 should start with a letter. They cannot be any of the mentioned keywords, and
@@ -102,7 +102,7 @@ conditions specified in square brackets.
 
 <type> ::= <primitive> | <string-type> | <list-type> | <struct-type> | <struct-pointer-type>
 
-<primitive> ::= void | bool | uint8 | uint16 | uint32 | uint64 | int8 | int16 | int32 | int64
+<primitive> ::= void | bool | uint8 | uint16 | int8 | int16 | int32 | int64
 
 <string-type> ::= String
 
