@@ -38,7 +38,7 @@ After getting the sources, build Fletch by running:
 
     ninja -C out/DebugIA32Clang
 
-### Cross-compiling for ARM
+### Cross-compiling for ARM (Linux only, issue #127)
 
 After getting the sources, build Fletch by running:
 
