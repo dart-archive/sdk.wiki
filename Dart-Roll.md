@@ -147,3 +147,7 @@ In the above example I removed 1c621f6 because I'm testing out a new version of 
 ## Push the changes
 
 ```git push origin _temporary_fletch_patches```
+
+## Update `DEPS` and binaries
+
+Then wait for the bot building these binaries to finish. Then update the `DEPS` file and the referred binaries as described in https://github.com/dart-lang/fletch/blob/master/third_party/bin/README.md
