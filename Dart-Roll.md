@@ -89,7 +89,7 @@ If there's a conflict, just remove the file and commit the result:
 <pre>$ <strong>git rm -f WATCHLISTS</strong>
 $ <strong>git commit --no-edit</strong></pre>
 
-You need the rest of the commits in reverse order:
+You need the rest of the commits in reverse order (this works on Mac OS):
 
 <pre>$ <strong>git log --oneline last_dart_roll..origin/_temporary_fletch_patches | tail -r | tail +2</strong>
 1c621f6 Unix Domain Sockets
@@ -101,6 +101,12 @@ d2c9cd8 Map 'mac' to 'macos'.
 92e3e0d Update download link to use 'proper' URL.
 c619107 Shorten and prettify build bot information.
 822ff59 Add fletch to task_kill.py</pre>
+
+On Linux use this command:
+
+```
+git log --oneline last_dart_roll..origin/_temporary_fletch_patches | perl -e 'print reverse <>' | tail -n+2 > commit.txt
+```
 
 It's best to save the list of commits in a file rather than having two git commands in a pipeline as they both may attempt to get a lock on the repository. So let's say we stored the above commits in a file named `changes.txt`, and edited it to remove any we don't want. We can now run cherry-pick:
 
