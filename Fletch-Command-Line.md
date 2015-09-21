@@ -8,7 +8,7 @@ BSD-style license that can be found in the LICENSE.md file.
 
 ## Audience
 
-This document is intented for developers of Fletch, not developers that use
+This document is intended for developers of Fletch, not developers that use
 Fletch.
 
 ## Introduction
