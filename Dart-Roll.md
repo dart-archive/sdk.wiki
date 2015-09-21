@@ -28,6 +28,8 @@ Verify that the diff is empty:
 
 ```git diff COMMIT_ID```
 
+If it is not empty, make it empty.
+
 Commit the merge:
 
 ```git commit --no-edit```
