@@ -12,7 +12,11 @@ Checkout this branch:
 
 https://github.com/dart-lang/sdk/tree/_temporary_fletch_patches
 
-Identify the commit on the master branch you want, often just:
+Identify the commit on the master branch you want, most likely a release branch:
+
+```git rev-parse 1.12.1^{commit}```
+
+or maybe `master`:
 
 ```git rev-parse origin/master```
 
@@ -36,27 +40,31 @@ Commit the merge:
 
 ## Identify the patches needed
 
-Use this command to find the last merge:
+To find the additional patches needed you need to find the last merge. One way to do that is to run the following command:
 
 <pre>$ <strong>git log --oneline --merges origin/master.._temporary_fletch_patches</strong></pre>
 
 This will produce output like this:
 
 ```
-e4f708a Merge commit 'f4075e6bad47da89433eac6bfbed444cc5f926a4' into _temporary_fletch_patches
-5972121 Merge commit '253ffeed4a7e27a4085f63aa6d60e8c19f3454d5' into _temporary_fletch_patches
-1170e81 Merge commit '9f00e0591816edd4cca0cf349e87b7b4f82cd2e6' into _temporary_fletch_patches
-23736d3 Version 1.11.0-dev.5.2
-01a361f Version 1.11.0-dev.5.0
-c8d21bc Version 1.11.0-dev.4.0
-6072062 Version 1.11.0-dev.3.0
+f63d923 Merge commit 'af705ac989a359ef369df66de455ef934bb40634' into _temporary_fletch_patches
+af705ac Version 1.12.1
+3211fb1 Version 1.12.0
+d6ecdcf Version 1.12.0-dev.5.10
+9d06193 Version 1.12.0-dev.5.9
+60db428 Version 1.12.0-dev.5.6
+a7b86fe Merge tag '1.12.0-dev.5.5' into _temporary_fletch_patches
+a679d28 Version 1.12.0-dev.5.5
+ec0f479 Version 1.12.0-dev.5.4
 ```
 
-The first line is the merge that was the basis for our last Dart roll, that is, `e4f708a`. Let's remember that revision (and confirm it):
+Each of the lines starting with `Merge commit` is a merge commit. If you have _already_ performed the steps above, the second `Merge commit` is the merge that was the basis for our last Dart roll, in this case, `a7b86fe`. If you Have _not yet_ performed the steps above, the first `Merge commit` is the merge that was the basis for our last Dart roll, in this case `f63d923`.
 
-<pre>$ <strong>git tag last_dart_roll e4f708a</strong>
+Let's remember that revision (and confirm it):
+
+<pre>$ <strong>git tag last_dart_roll a7b86fe</strong>
 $ <strong>git rev-parse --short last_dart_roll</strong>
-e4f708a</pre>
+a7b86fe</pre>
 
 We can now produce a list of changes that needs to be cherry picked:
 
