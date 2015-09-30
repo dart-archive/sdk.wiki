@@ -143,12 +143,12 @@ have built a tool to make this easier:
    show      List things or show information about a thing
 $ <strong>./tools/persistent_process_info.sh -k</strong>
 Persistent Fletch process 32541:
-<em>./out/DebugIA32Clang/dart -c -p ./package/ package:fletchc/src/driver/driver_main.dart ./.fletch</em>
+<em>./out/DebugIA32Clang/dart -c --packages=pkg/fletchc/.packages package:fletchc/src/driver/driver_main.dart ./.fletch</em>
 </code></pre>
 
 Now start the persistent process in a separate terminal window:
 
-<pre><code>$ <strong><em>./out/DebugIA32Clang/dart -c -p ./package/ package:fletchc/src/driver/driver_main.dart ./.fletch</em></strong>
+<pre><code>$ <strong><em>./out/DebugIA32Clang/dart -c --packages=pkg/fletchc/.packages package:fletchc/src/driver/driver_main.dart ./.fletch</em></strong>
 /var/folders/00/0q250000h01000cxqpysvccm002w8m/T/fletch_drivers9Sxjh/socket
 </code></pre>
 
