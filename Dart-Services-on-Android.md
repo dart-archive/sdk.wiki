@@ -60,9 +60,11 @@ file `<SERVICE>.dart`. Compile your Dart service implementation to a
 snapshot:
 
 ```
-[<SERVICE_DIR>]$ mkdir -p <PROJECT_DIR>/app/src/main/res/raw
-[<SERVICE_DIR>]$ <FLETCH_DIR>/out/ReleaseIA32/fletch <SERVICE_DIR>/<SERVICE>.dart \
-    --out=<PROJECT_DIR>/app/src/main/res/raw/<SERVICE>.snapshot
+[<FLETCH_DIR>]$ mkdir -p <PROJECT_DIR>/app/src/main/res/raw
+[<FLETCH_DIR>]$ dart \
+  -c --packages=.packages \
+  -Dsnapshot="<PROJECT_DIR>/app/src/main/res/raw/<SERVICE>.snapshot" \
+  tests/fletchc/run.dart "<SERVICE_DIR>/<SERVICE>.dart"
 ```
 
 Now write some Java code to interact with your service from Android.
