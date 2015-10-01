@@ -27,7 +27,10 @@ This will generate a dart and a cc directory.
 Implement your Dart service by subclassing the abstract class generated from your idl description. Say you call your implementation file echo.dart. Compile your Dart service implementation to a snapshot:
 
 ```
-[fletch-repo/fletch]$ ./out/ReleaseIA32/fletch echo.dart --out=echo.snapshot
+[<FLETCH_DIR>]$ dart \
+  -c --packages=.packages \
+  -Dsnapshot="echo.snapshot" \
+  tests/fletchc/run.dart "echo.dart"
 ```
 
 ## Setup Xcode project to use the service
