@@ -10,27 +10,36 @@
 
     mkdir fletch-repo
     cd fletch-repo
+    fetch fletch
+    cd fletch
 
 One of three possible options:
 
 1. You're a committer on the dart-lang project, run:
 
- `gclient config git@github.com:dart-lang/fletch.git`
+ `git remote set-url origin git@github.com:dart-lang/fletch.git`
 
 2. You're planning to contribute to Fletch. In that case use, fork it on GitHub and run:
 
- `gclient config <URL>`
+ `git remote set-url origin <URL>`
 
  where `<URL>` is the SSH clone URL from GitHub.
 
 3. You just want to checkout Fletch and build it:
 
-  `gclient config https://github.com/dart-lang/fletch.git`
+ you are done already
 
-Then use `gclient` to create a local clone:
+## Updating your checkout
+To update your checkout run:
 
+    git pull
     gclient sync
-    cd fletch
+
+Git pull will update the fletch sources, while gclient sync will update all of our dependencies.
+If you have conflicts, you can use
+
+    git mergetool
+
 
 ## Building Fletch
 
