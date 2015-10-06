@@ -1,5 +1,5 @@
 We differentiate between full pushes and cherry picks releases. 
-Doing either of these will make the bots build the new sdk, but not release it. For releasing a specific build see the [Promoting](##Promoting) section below
+Doing either of these will make the bots build the new sdk, but not release it. For releasing a specific build see the [Promoting](#promoting) section below
 ## Doing a full push
 Find a suitable green build on master, by looking at the bots, we call this #MASTER_HASH_TO_BASE_RELEASE_OFF. We call the version we are pushing $THE_VERSION_BEING_PUSHED, this is based on the actual values in tools/VERSION, but looks like this "0.1.0-dev.6.0". 
 ```
