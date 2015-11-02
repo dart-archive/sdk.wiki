@@ -1,7 +1,7 @@
 ## Introduction
 
 Dart Services allow you to call Dart code from another language - currently C++
-and Java. You define your interface in a [[Dart Service IDL]] file and use the
+and Java. You define your interface in a [[Dart Services IDL]] file and use the
 Service Compiler to generate an implementation of the interface in Dart and your
 target language.
 
@@ -243,7 +243,7 @@ To run Fletch on a separate thread we use the small helper class
 
 ## 3. Building the application
 
-As a point of reference path/to/Makefile implements the following build steps.
+As a point of reference [java/Makefile] implements the following build steps.
 
 ### Compiling the IDL file
 
@@ -313,7 +313,7 @@ java -Djava.library.path=jni -classpath fletch/simple_todo.jar:. \
 You might be interested in reading [[Dart Services on Android]] or
 [[Dart Services on iOS]] next.
 
-[build]: [[Building]]
+[build]: https://github.com/dart-lang/fletch/wiki/Building
 [model.dart]: https://github.com/dart-lang/fletch/blob/master/samples/simple_todo/model.dart
 [todo_mvc.idl]: https://github.com/dart-lang/fletch/blob/master/samples/simple_todo/simple_todo.idl
 [todo_mvc_impl.dart]: https://github.com/dart-lang/fletch/blob/master/samples/simple_todo/simple_todo_impl.dart
@@ -323,3 +323,4 @@ You might be interested in reading [[Dart Services on Android]] or
 [java/TodoMVC.java]: https://github.com/dart-lang/fletch/blob/master/samples/simple_todo/java/SimpleTodo.java
 [java/SnapshotRunner.java]: https://github.com/dart-lang/fletch/blob/master/samples/simple_todo/java/SnapshotRunner.java
 [java/SnapshotRunner.java]: https://github.com/dart-lang/fletch/blob/master/samples/simple_todo/java/SnapshotRunner.java
+[java/Makefile]: https://github.com/dart-lang/fletch/blob/master/samples/simple_todo/java/Makefile
