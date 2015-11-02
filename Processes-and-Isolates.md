@@ -1,6 +1,6 @@
 # Processes
 
-Fletch supports running multiple *processes* concurrently. Each of the processes has its own 
+Fletch supports running multiple *processes* concurrently. Each of the processes has its own
 heap and they only interact with other processes through message passing. Fletch can schedule
 a very large amount of processes across a much smaller set of *native threads*. Blocking a process does **not** block the native thread the process is currently executing on. Fletch is currently
 able to run ~450,000 processes concurrently on a 32-bit machine and schedule them on a
