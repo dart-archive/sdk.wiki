@@ -53,7 +53,7 @@ The primitive types supported by the Service IDL are: `void`, `bool`, `uint8`,
 fields can have the type `void`, where the use case for this is to implement a
 empty value for a union. The string type is declared by the `String` keyword,
 and the list type is declared by `List<T>`, where T is the type of the elements
-of the list and can be either a primitive type, a string, or a structure. Only
+of the list and can be either a primitive type or a structure. Only
 homogeneous lists are allowed.
 
 Finally, identifiers can contain alpha-numerical symbols or an underscore, and
@@ -108,7 +108,7 @@ conditions specified in square brackets.
 
 <list-type> ::= List< <list-inner-type> >
 
-<list-inner-type> ::= <primitive> | <string-type> | <struct-type>
+<list-inner-type> ::= <primitive> | <struct-type>
 
 <struct-type> ::= <identifier> [where <identifier> is declared by a <struct> definition]
 
