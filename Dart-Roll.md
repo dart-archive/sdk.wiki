@@ -14,27 +14,27 @@ https://github.com/dart-lang/sdk/tree/_temporary_fletch_patches
 
 Identify the commit on the master branch you want, most likely a release branch:
 
-```git rev-parse 1.12.1^{commit}```
+```COMMIT_ID=`git rev-parse 1.12.1^{commit}` ```
 
 or maybe `master`:
 
-```git rev-parse origin/master```
+```COMMIT_ID=`git rev-parse origin/master` ```
 
-Merge this commit into _temporary_fletch_patches using --no-edit:
+Merge _temporary_fletch_patches with this commit using --no-edit:
 
-```git merge -X theirs --no-commit COMMIT_ID```
+```git merge -X theirs --no-commit $COMMIT_ID```
 
 Make the diff empty:
 
-```git checkout COMMIT_ID -- .```
+```git checkout $COMMIT_ID -- .```
 
 Verify that the diff is empty:
 
 ```git diff COMMIT_ID```
 
-If it is not empty, make it empty.
+If it is not empty, make it empty (run `git rm` on files that where deleted in the commit).
 
-Commit the merge:
+Commit the merge without altering the commit message:
 
 ```git commit --no-edit```
 
