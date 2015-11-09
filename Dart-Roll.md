@@ -60,11 +60,9 @@ ec0f479 Version 1.12.0-dev.5.4
 
 Each of the lines starting with `Merge commit` is a merge commit. If you have _already_ performed the steps above, the second `Merge commit` is the merge that was the basis for our last Dart roll, in this case, `a7b86fe`. If you Have _not yet_ performed the steps above, the first `Merge commit` is the merge that was the basis for our last Dart roll, in this case `f63d923`.
 
-Let's remember that revision (and confirm it):
+Let's remember that revision:
 
-<pre>$ <strong>git tag last_dart_roll a7b86fe</strong>
-$ <strong>git rev-parse --short last_dart_roll</strong>
-a7b86fe</pre>
+<pre>$ <strong>last_dart_roll=a7b86fe</strong></pre>
 
 We can now produce a list of changes that needs to be cherry picked:
 
