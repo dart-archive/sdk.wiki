@@ -66,7 +66,7 @@ Let's remember that revision:
 
 We can now produce a list of changes that needs to be cherry picked:
 
-<pre>$ <strong>git log --oneline last_dart_roll..origin/_temporary_fletch_patches</strong>
+<pre>$ <strong>git log --oneline $last_dart_roll..origin/_temporary_fletch_patches</strong>
 822ff59 Add fletch to task_kill.py
 c619107 Shorten and prettify build bot information.
 92e3e0d Update download link to use 'proper' URL.
@@ -89,7 +89,7 @@ $ <strong>git commit --no-edit</strong></pre>
 
 You need the rest of the commits in reverse order (this works on Mac OS):
 
-<pre>$ <strong>git log --oneline last_dart_roll..origin/_temporary_fletch_patches | tail -r | tail +2</strong>
+<pre>$ <strong>git log --oneline $last_dart_roll..origin/_temporary_fletch_patches | tail -r | tail +2</strong>
 1c621f6 Unix Domain Sockets
 0c39c78 Use vfork instead of fork on Linux.
 257523b First version of the bot script for building the Dart SDK with Fletch-specific patches.
@@ -102,7 +102,7 @@ c619107 Shorten and prettify build bot information.
 
 On Linux use this command:
 
-<pre>$ <strong>git log --oneline last_dart_roll..origin/_temporary_fletch_patches | perl -e 'print reverse <>' | tail -n+2</strong></pre>
+<pre>$ <strong>git log --oneline $last_dart_roll..origin/_temporary_fletch_patches | perl -e 'print reverse <>' | tail -n+2</strong></pre>
 
 It's best to save the list of commits in a file rather than having two git commands in a pipeline as they both may attempt to get a lock on the repository. So let's say we stored the above commits in a file named `changes.txt`, and edited it to remove any we don't want. We can now run cherry-pick:
 
