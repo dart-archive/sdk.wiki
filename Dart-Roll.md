@@ -30,7 +30,7 @@ Make the diff empty:
 
 Verify that the diff is empty:
 
-```git diff COMMIT_ID```
+```git diff $COMMIT_ID```
 
 If it is not empty, make it empty (run `git rm` on files that where deleted in the commit).
 
