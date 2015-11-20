@@ -86,3 +86,26 @@ tools/promote.py --version $THE_VERSION_BEING_PUSHED
 ```
 
 This will copy the bits into the release directory, to the actual version directory and to latest (which is where our download link points.) It will also update the VERSION file in latest
+
+## Publish API docs
+
+### Extract docs from an SDK bundle
+```
+cd $HOME
+mkdir newdocs
+cd newdocs/
+unzip ~/Downloads/fletch-sdk-linux-x64-release.zip 
+```
+
+### Upload to github pages
+```
+cd $HOME
+git clone https://github.com/dart-lang/fletch-api.git
+cd fletch-api/
+git checkout gh-pages
+git rm -r *
+cp -ar $HOME/newdocs/fletch-sdk/docs/* .
+git add *
+git commit -m "Publish API docs"
+git push
+```
