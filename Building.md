@@ -62,6 +62,7 @@ packages to be able to cross-compile:
 
 Install them by running:
 
+    sudo dpkg --add-architecture i386 && sudo apt-get update
     sudo apt-get install linux-libc-dev:i386 gcc-4.8-arm-linux-gnueabihf g++-4.8-arm-linux-gnueabihf
 
 ## Testing Fletch
