@@ -20,5 +20,5 @@ $ ninja -C out/ReleaseSTM
 The `out/ReleaseSTM` now contain a number of `.bin` files which can be flashed onto the device
 
 ```
-tools/lk/flash-image.sh --disco out/ReleaseSTM/disco_fletch.bin
+$ tools/lk/flash-image.sh --disco out/ReleaseSTM/disco_fletch.bin
 ```
