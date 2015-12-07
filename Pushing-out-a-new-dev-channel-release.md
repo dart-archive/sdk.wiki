@@ -89,23 +89,8 @@ This will copy the bits into the release directory, to the actual version direct
 
 ## Publish API docs
 
-### Extract docs from an SDK bundle
-```
-cd $HOME
-mkdir newdocs
-cd newdocs/
-unzip ~/Downloads/fletch-sdk-linux-x64-release.zip 
-```
+The promote script will publish docs automatically to here (by pushing new files through git into the gh-pages branch):
 
-### Upload to github pages
-```
-cd $HOME
-git clone https://github.com/dart-lang/fletch-api.git
-cd fletch-api/
-git checkout gh-pages
-git rm -r *
-cp -ar $HOME/newdocs/fletch-sdk/docs/* .
-git add *
-git commit -m "Publish API docs"
-git push
-```
+http://dart-lang.github.io/fletch-api/
+
+https://github.com/dart-lang/fletch-api/tree/gh-pages
