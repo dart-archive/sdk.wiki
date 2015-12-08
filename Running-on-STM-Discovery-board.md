@@ -5,26 +5,34 @@ $ third_party/stm/download
 $ third_party/gcc-arm-embedded/download
 ```
 
-Now generate ninja files for the stm projects:
+Now generate ninja files for the stm projects and our normal setup:
 
 ```
 $ ninja stm
+$ ninja
 ```
 
-And build
+Build our normal host binaries:
 
 ```
-$ ninja -C out/ReleaseSTM
-$ ninja -C out/DebugSTM
+$ ninja -C out/ReleaseX64
 ```
 
-The `out/ReleaseSTM` and `out/DebugSTM` now contain a number of `.bin` files which can be flashed onto the device:
+Create a snapshot of a dart program, the program should NOT terminate in
+the current setup.
+```
+$ out/ReleaseX64/fletch export test.dart to file snapshot
+```
+
+Convert the snapshot to an o file, the snapshot file _must_ be placed
+in CWD otherwise the symbol names in the snapshot.o files are prefixed
+with the path:
 
 ```
-$ tools/lk/flash-image.sh --disco out/ReleaseSTM/disco_fletch.bin
+$ third_party/gcc-arm-embedded/linux/gcc-arm-embedded/bin/arm-none-eabi-objcopy -I binary -O elf32-littlearm -B arm snapshot out/DebugSTM/snapshot.o
 ```
 
-There is also a build target for `disco_fletch` that flash the device directly:
+Compile and flash the image onto the disco board:
 
 ```
 $ ninja -C out/DebugSTM disco_fletch_flash
@@ -40,3 +48,6 @@ $ fg
 ```
 
 The `fg` command will bring GDB into the foreground ready to debug.
+
+Press 'c' to continue execution, you should now be able to single step through
+the interpreter.
