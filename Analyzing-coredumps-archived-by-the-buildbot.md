@@ -1,6 +1,9 @@
 # Archived coredumps
 
-The intel-based linux builders of our fletch buildbot are archiving now coredumps of any crash that happens. In case a step in a build caused a crash, it's coredump will be under `Buildbot -> Build -> Step -> "coredumps" logfile`. The "coredumps" logfile looks like this:
+The intel-based linux builders of our fletch buildbot are archiving
+now coredumps of any crash that happens. In case a step in a build
+caused a crash, it's coredump will be under `Buildbot -> Build -> Step
+-> "coredumps" logfile`. The "coredumps" logfile looks like this:
 
 ```
 gs://fletch-buildbot-coredumps/36fe9a99-1c2b-4dc9-8238-00bef9ee2760/out/ReleaseX64Clang/fletch-vm (https://storage.cloud.google.com/fletch-buildbot-coredumps/36fe9a99-1c2b-4dc9-8238-00bef9ee2760/out/ReleaseX64Clang/fletch-vm)
@@ -8,7 +11,9 @@ gs://fletch-buildbot-coredumps/36fe9a99-1c2b-4dc9-8238-00bef9ee2760/core.6948 (h
 gs://fletch-buildbot-coredumps/36fe9a99-1c2b-4dc9-8238-00bef9ee2760/core.7024 (https://storage.cloud.google.com/fletch-buildbot-coredumps/36fe9a99-1c2b-4dc9-8238-00bef9ee2760/core.7024)
 ```
 
-For each uploaded binary a `gs://` and a `https://` URI is given how one can obtain the binaries. Usually it is the `fletch-vm` binary and one or more `core.PID` files.
+For each uploaded binary a `gs://` and a `https://` URI is given how
+one can obtain the binaries. Usually it is the `fletch-vm` binary and
+one or more `core.PID` files.
 
 ## Download coredumps
 
@@ -28,12 +33,15 @@ $ cd files
 
 ## Identify binary from which the coredump was created
 
-A coredump (i.e. `core.PID` file) can come from any binary (e.g. `dart`, `fletch-vm`, or even `fletch`). Though it will be almost always the `fletch-vm` binary.
+A coredump (i.e. `core.PID` file) can come from any binary
+(e.g. `dart`, `fletch-vm`, or even `fletch`). Though it will be almost
+always the `fletch-vm` binary.
 
-The coredump contains environment variables, command line arguments. This can be used to verify the name of the binary:
+The coredump contains environment variables, command line
+arguments. This can be used to verify the name of the binary:
 
 ```
-$ strings core.PID | grep fletch-vm    
+$ strings core.PID | grep fletch-vm
 /mnt/data/b/build/slave/fletch-linux-release-x86/build/fletch/out/ReleaseX64Clang/fletch-vm
 ...
 ```
@@ -47,9 +55,24 @@ $ strings core.PID | grep FEATURE_TEST_TESTNAME
 FEATURE_TEST_TESTNAME=compile_time_error_002
 ```
 
+## Getting dart binaries with symbols.
+
+The dart binaries that we pull down in gclient runhooks are
+stripped. The sdk builders will, however, also archive unstripped
+versions of the binary. To get these, find the commit hash of the dart
+version we use by checking the DEPS file. Double check that the pulled
+binaries was update in the same commit - look at the history of
+third_party/bin/linux/dart.sha1.
+
+Go to the sdk builder on the fletch waterfall, e.g., for
+[linux](https://uberchromegw.corp.google.com/i/client.fletch/builders/dart-sdk-fletch-patched-linux-x64).
+Click the build for the commit hash you found above, there is a download link for the unstripped binary.
+
+
 ## Analyze coredump
 
-To analyze the crash, one needs to know the binary and the coredump, then `gdb` can be used:
+To analyze the crash, one needs to know the binary and the coredump,
+then `gdb` can be used:
 
 ```
 $ gdb out/DevelopX64/fletch-vm
