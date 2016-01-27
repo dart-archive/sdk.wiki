@@ -19,7 +19,7 @@ One of three possible options:
 
  `git remote set-url origin git@github.com:dartino/sdk.git`
 
-2. You're planning to contribute to Fletch. In that case use, fork it on GitHub and run:
+2. You're planning to contribute to Dartino. In that case use, fork it on GitHub and run:
 
  `git remote set-url origin <URL>`
 
@@ -35,8 +35,8 @@ To update your checkout run:
     git pull
     gclient sync
 
-Git pull will update the fletch sources, while gclient sync will update all of our dependencies.
-If you have conflicts, you can use
+Git pull will update the Dartino sources, while gclient sync will update all of
+our dependencies. If you have conflicts, you can use
 
     git mergetool
 
@@ -73,11 +73,12 @@ After building Dartino, you can test Dartino by running:
 
 ## Contributions
 
-If you plan on contributing to Dartino, we encourage you to fork the repository on GitHub.
+If you plan on contributing to Dartino, we encourage you to fork the repository
+on GitHub.
 
 ## Details
 
-Fletch uses the Chromium `gclient` tool for managing dependencies and the [ninja](http://martine.github.io/ninja/) build system for building. It only works on Mac and Linux at the moment.
+Dartino uses the Chromium `gclient` tool for managing dependencies and the [ninja](http://martine.github.io/ninja/) build system for building. It only works on Mac and Linux at the moment.
 
 # Footnotes
 

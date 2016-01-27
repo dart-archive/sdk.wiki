@@ -1,6 +1,6 @@
 # Archived coredumps
 
-The intel-based linux builders of our fletch buildbot are archiving
+The intel-based linux builders of our Dartino buildbot are archiving
 now coredumps of any crash that happens. In case a step in a build
 caused a crash, it's coredump will be under `Buildbot -> Build -> Step
 -> "coredumps" logfile`. The "coredumps" logfile looks like this:
@@ -64,7 +64,7 @@ version we use by checking the DEPS file. Double check that the pulled
 binaries was update in the same commit - look at the history of
 third_party/bin/linux/dart.sha1.
 
-Go to the sdk builder on the fletch waterfall, e.g., for
+Go to the sdk builder on the Dartino waterfall, e.g., for
 [linux](https://uberchromegw.corp.google.com/i/client.fletch/builders/dart-sdk-fletch-patched-linux-x64).
 Click the build for the commit hash you found above, there is a download link for the unstripped binary.
 
@@ -92,7 +92,7 @@ Program terminated with signal SIGABRT, Aborted.
 #4  0x000000000042879c in fletch::Engine::Interpret (this=0x7faed8917ce0, target_yield_result=0x7faed8917dc0)
     at ../../src/vm/interpreter.cc:258
 #5  0x000000000042e328 in fletch::Interpreter::Run (this=0x7faed8917db0) at ../../src/vm/interpreter.cc:1054
-#6  0x000000000044fdaf in fletch::Scheduler::InterpretProcess (this=0x7ffd1cab65c0, process=0x2c5a000, immutable_heap=0x2be0450, 
+#6  0x000000000044fdaf in fletch::Scheduler::InterpretProcess (this=0x7ffd1cab65c0, process=0x2c5a000, immutable_heap=0x2be0450,
     thread_state=0x2be03f0, allocation_failure=0x7faed8917df7) at ../../src/vm/scheduler.cc:580
 #7  0x000000000044fb20 in fletch::Scheduler::RunInterpreterLoop (this=0x7ffd1cab65c0, thread_state=0x2be03f0)
     at ../../src/vm/scheduler.cc:526

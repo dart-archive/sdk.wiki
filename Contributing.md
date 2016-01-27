@@ -6,7 +6,7 @@ Review the [Building](Building) page.
 
 We have a number of
 [buildbots](http://build.chromium.org/p/client.fletch/console) running
-continious testing of our code. You can take a look and see if the
+continuous testing of our code. You can take a look and see if the
 commit you are basing your work on is solid. You can also follow the
 state of your work when we take your pull request.
 
