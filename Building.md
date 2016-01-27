@@ -1,4 +1,4 @@
-# Building Fletch (Mac and Linux only)
+# Building Dartino (Mac and Linux only)
 
 ## Prerequisites
 
@@ -15,9 +15,9 @@
 
 One of three possible options:
 
-1. You're a committer on the dart-lang project, run:
+1. You're a committer in the Dartino project org, run:
 
- `git remote set-url origin git@github.com:dart-lang/fletch.git`
+ `git remote set-url origin git@github.com:dartino/sdk.git`
 
 2. You're planning to contribute to Fletch. In that case use, fork it on GitHub and run:
 
@@ -25,7 +25,7 @@ One of three possible options:
 
  where `<URL>` is the SSH clone URL from GitHub.
 
-3. You just want to checkout Fletch and build it:
+3. You just want to checkout Dartino and build it:
 
  you are done already
 
@@ -41,15 +41,15 @@ If you have conflicts, you can use
     git mergetool
 
 
-## Building Fletch
+## Building Dartino
 
-After getting the sources, build Fletch by running:
+After getting the sources, build Dartino by running:
 
     ninja -C out/DebugIA32Clang
 
 ### Cross-compiling for ARM (Linux only, issue #127)
 
-After getting the sources, build Fletch by running:
+After getting the sources, build Dartino by running:
 
     ninja -C out/DebugXARM
 
@@ -65,15 +65,15 @@ Install them by running:
     sudo dpkg --add-architecture i386 && sudo apt-get update
     sudo apt-get install linux-libc-dev:i386 gcc-4.8-arm-linux-gnueabihf g++-4.8-arm-linux-gnueabihf
 
-## Testing Fletch
+## Testing Dartino
 
-After building Fletch, you can test Fletch by running:
+After building Dartino, you can test Dartino by running:
 
     tools/test.py
 
 ## Contributions
 
-If you plan on contributing to Fletch, we encourage you to fork the repository on GitHub.
+If you plan on contributing to Dartino, we encourage you to fork the repository on GitHub.
 
 ## Details
 
