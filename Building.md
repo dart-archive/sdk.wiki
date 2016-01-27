@@ -8,10 +8,10 @@
 
 ## Getting the Sources
 
-    mkdir fletch-repo
-    cd fletch-repo
-    fetch fletch
-    cd fletch
+    mkdir dartino-repo
+    cd dartino-repo
+    fetch dartino
+    cd sdk
 
 One of three possible options:
 
