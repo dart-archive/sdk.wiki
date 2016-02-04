@@ -43,12 +43,12 @@ program (write exit)
 First, we build the image that we need to flash onto the device
 ```
 cd third_party/lk
-make stm32f746g-disco-fletch -j12
+make stm32f746g-disco-dartino -j12
 ```
 
 Now, flash it onto the device
 ```
-tools/lk/flash-image.sh --disco third_party/lk/out/build-stm32f746g-disco-fletch/lk.bin
+tools/lk/flash-image.sh --disco third_party/lk/out/build-stm32f746g-disco-dartino/lk.bin
 ```
 
 ## Running dart code
@@ -59,7 +59,7 @@ cat /dev/ttyACM0
 
 Compile and run some dart code on the device:
 ```
-out/ReleaseIA32/fletch export hello.dart to foo.snapshot
+out/ReleaseIA32/dartino export hello.dart to foo.snapshot
 ./tools/lk/run_snapshot_lk.sh foo.snapshot /dev/ttyACM0
 ```
 
@@ -67,7 +67,7 @@ The output can be seen in the terminal window running  cat /dev/ttyACM0
 
 Running the graphical sample:
 ```
-out/ReleaseIA32/fletch export samples/lk/gfx/lines_with_history.dart to foo.snapshot
+out/ReleaseIA32/dartino export samples/lk/gfx/lines_with_history.dart to foo.snapshot
 ./tools/lk/run_snapshot_lk.sh foo.snapshot /dev/ttyACM0
 
 ```
@@ -81,4 +81,3 @@ ST link installation:
   zip)
 * Unplug the device and plug it back in to apply rules
 * Start STLink tool to update firmware
-
