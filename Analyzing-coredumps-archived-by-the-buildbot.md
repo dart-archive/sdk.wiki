@@ -1,6 +1,6 @@
 # Archived coredumps
 
-The intel-based linux builders of our Dartino buildbot are archiving
+The intel-based linux and mac builders of our Dartino buildbot are archiving
 now coredumps of any crash that happens. In case a step in a build
 caused a crash, it's coredump will be under `Buildbot -> Build -> Step
 -> "coredumps" logfile`. The "coredumps" logfile looks like this:
@@ -14,6 +14,11 @@ gs://fletch-buildbot-coredumps/36fe9a99-1c2b-4dc9-8238-00bef9ee2760/core.7024 (h
 For each uploaded binary a `gs://` and a `https://` URI is given how
 one can obtain the binaries. Usually it is the `fletch-vm` binary and
 one or more `core.PID` files.
+
+## Apple crash reports
+The mac bots, in addition to storing the coredumps, also store mac os specific
+crash reports. These are located in ~/Library/Logs/DiagnosticReports on the
+bots, ask somebody with access to the bots to get it if you need it.
 
 ## Download coredumps
 
