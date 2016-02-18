@@ -4,9 +4,10 @@ specific build see the [Promoting](#promoting) section below
 
 ## Doing a full push
 
-Find a suitable green build on master, by looking at the bots, we call this
-#MASTER_HASH_TO_BASE_RELEASE_OFF. We call the version we are pushing
-$THE_VERSION_BEING_PUSHED, this is based on the actual values in tools/VERSION,
+Find a suitable green build on master, by looking at the bots, we call this 
+`#MASTER_HASH_TO_BASE_RELEASE_OFF` (e.g., `0162247d4130399b95ecd1ecc1a3a5d2593dc6d5`). 
+We call the version we are pushing
+`$THE_VERSION_BEING_PUSHED`, this is based on the actual values in tools/VERSION,
 but looks like this "0.1.0-dev.6.0".
 ```
 git new-branch --upstream origin/dev dev
@@ -14,7 +15,7 @@ git merge --no-commit #MASTER_HASH_TO_BASE_RELEASE_OFF
 ```
 
 Update tools/VERSION (for these full pushes reset PRERELEASE_PATCH to 0,
-increase PRERELEASE by 1, the updated version is your $THE_VERSION_BEING_PUSHED)
+increase PRERELEASE by 1, the updated version is your `$THE_VERSION_BEING_PUSHED`)
 ```
 git commit -a
 ```
