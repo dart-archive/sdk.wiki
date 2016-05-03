@@ -1,4 +1,7 @@
-# From a source checkout
+### Flashing the program from source checkout.
+
+Currently the support for debugging the program is only available on the master branch.
+
 
 First ensure that all required third party dependencies have been downloaded by running
 
