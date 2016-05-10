@@ -71,6 +71,12 @@ After building Dartino, you can test Dartino by running:
 
     tools/test.py
 
+## Qemu dependencies
+
+Qemu requires libftd1 to run.
+
+    sudo apt-get install libfdt1
+ 
 ## Contributions
 
 If you plan on contributing to Dartino, we encourage you to fork the repository
