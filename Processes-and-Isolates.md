@@ -27,5 +27,4 @@ int fib(n) {
 
 Isolates work at a slightly higher level than processes. The isolate APIs allow
 programmers to pause, resume, and kill isolates from the outside - and we expect
-to be able to build this on top of the lower level processes. So far, we haven't
-implemented support for the `dart:isolate` library in Dartino yet.
+to be able to build this on top of the lower level processes. The preview version of this is in the [isolate package](https://github.com/dartino/sdk/blob/master/pkg/isolate/lib/isolate.dart).
