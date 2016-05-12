@@ -14,3 +14,13 @@ Update the `dart_rev` in the `DEPS` file in the dartino sdk, do `gclient sync`, 
 
 ## Update binaries
 Then update the referred binaries as described in https://github.com/dart-lang/fletch/blob/master/third_party/bin/README.md
+
+## Run tests and make everything work.
+    
+    tools/test.py -rdartino_warnings
+
+Will analyze the code with dart2js
+
+    tools/tests.py
+
+Will run the whole test suite.
