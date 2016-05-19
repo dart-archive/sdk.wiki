@@ -8,12 +8,21 @@
 
 ## Getting the Sources
 
-    mkdir dartino-repo
-    cd dartino-repo
-    fetch dartino
-    cd sdk
+Start by cloning the repo. We recommend you use `fetch`.
 
-One of three possible options:
+```
+mkdir dartino-repo
+cd dartino-repo
+fetch dartino
+cd sdk
+```
+
+*Note*: This will pull down a few gigabytes of data, so it will take quite some
+time, and there is no progress indicator. Alternatively you can run `fetch
+--nohooks dartino` for a fast clone, but you then manually have to run `gclient
+sync` to get the dependencies pulled down afterwards.
+
+Next, configure git. Use one of three possible options:
 
 1. You're a committer in the Dartino project org, run:
 
@@ -76,7 +85,7 @@ After building Dartino, you can test Dartino by running:
 Qemu requires libftd1 to run.
 
     sudo apt-get install libfdt1
- 
+
 ## Contributions
 
 If you plan on contributing to Dartino, we encourage you to fork the repository
