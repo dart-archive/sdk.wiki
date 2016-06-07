@@ -33,8 +33,10 @@ Flashing image: main.bin
 
 Now the program will print "Listening for connection". Attach the command line debugger with:
 
+(*Note*: On a Mac use /dev/tty.usbmodemXXXXX)
+
 ```
-$ out/ReleaseX64/dartino debug ~/test/main.dart on tty /dev/ttyACM0 in session foo
+$ out/ReleaseX64/dartino debug ~/test/main.dart on tty /dev/ttyACM0
 Attached to /dev/ttyACM0
 ```
 
