@@ -21,39 +21,23 @@ Build our normal host and client binaries:
 $ ninja -C out/ReleaseX64 && ninja -C out/ReleaseIA32 && ninja -C out/ReleaseSTM
 ```
 
-Plug in your STM Discovery board.
+### Debugging the dartino program with the dartino command-line debugger.
 
-Use the dartino tool to compile, export and flash a program
+Plug in your STM Discovery board, and run the flash command with `--debugging-mode` added.
 
 ```
-$ out/ReleaseX64/dartino flash ~/test/main.dart
+$ out/ReleaseX64/dartino flash --debugging-mode ~/test/main.dart
 Done building image: main.bin
 Flashing image: main.bin
 ```
 
-The program will start running after the flashing.
-
-### Debugging the dartino program with the dartino command-line debugger (currently Linux only)
-
-To debug the dartino program, you must first set it up to listen for a debugger before running.
-Find the `.dartino-settings` file and change `embedder_options` to contain the string "enable_debugger".
-
-Reflash the program. And now the program will print "Listening for connection"
-
-Now attach to the program via the tty. The session will be used to keep the connection open until the debug command.
+Now the program will print "Listening for connection". Attach the command line debugger with:
 
 ```
-$ out/ReleaseX64/dartino attach tty /dev/ttyACM0 in session foo
+$ out/ReleaseX64/dartino debug ~/test/main.dart on tty /dev/ttyACM0 in session foo
 Attached to /dev/ttyACM0
 ```
 
-And now you can start the debugger with:
-
-```
-$ out/ReleaseX64/dartino debug ~/test/main.dart in session foo
-Starting session. Type 'help' for a list of commands.
-
-```
 And now you can run commands like:
 ```
 > b main
@@ -66,13 +50,6 @@ And now you can run commands like:
 4      print("a");
 > 
 ```
-
-If you pull a never version of dartino, remember that you need to rebuild, reflash and restart dartino
-
-```
-$ out/ReleaseX64/dartino quit
-```
-To start using the new version.
 
 ### Debugging the vm with GDB
 
