@@ -4,6 +4,8 @@
 
 * Install [depot_tools](http://www.chromium.org/developers/how-tos/install-depot-tools) (to get `gclient`, `git cl`, and `ninja`).
 
+* Install `g++-multilib` (`sudo apt-get g++-multilib`) as Dartino requires 32-bit binaries.
+
 * Set up [GitHub ssh keys](https://help.github.com/articles/generating-ssh-keys/) on your system (if you plan to contribute).
 
 ## Getting the Sources
