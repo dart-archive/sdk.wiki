@@ -76,6 +76,27 @@ Install them by running:
     sudo dpkg --add-architecture i386 && sudo apt-get update
     sudo apt-get install linux-libc-dev:i386 gcc-4.8-arm-linux-gnueabihf g++-4.8-arm-linux-gnueabihf
 
+### Cross-compiling for STM boards (Linux only)
+
+A few STM boards are supported right from the build system. They all require
+both a 32-bit and 64-bit host builds.
+
+    ninja -C out/ReleaseIA32
+    ninja -C out/ReleaseX64
+
+To build the test application for the STM32F764G Discovery board:
+
+    ninja -C out/DebugSTM disco_dartino
+
+To build the test application for the STM32F411RE Nucleo board:
+
+    ninja -C out/DebugCM4 nucleo_dartino
+
+The build system can also flash the build image by adding `_flash` to the
+target, e.g.:
+
+    ninja -C out/DebugSTM disco_dartino_flash
+
 ## Testing Dartino
 
 After building Dartino, you can test Dartino by running:
